@@ -1761,7 +1761,7 @@ body.phone-mode #p-stk.ph-av:not(.ms-am)>#ph-am#ph-am{display:none!important}
   if(bt){bt.disabled=!!on;bt.classList.toggle('rl',!!on);bt.setAttribute('aria-disabled',on?'true':'false')}
   if(cm){cm.classList.toggle('rl',!!on);cm.setAttribute('aria-disabled',on?'true':'false')}}catch(e){}};
  window.phRepOv=()=>new Set();window.phRepHas=()=>false;window.phRepSync=()=>{};
- try{const st=document.createElement('style');st.textContent='.pn-repi:disabled,#pm-rep:disabled{opacity:.5}.bcb.rl{opacity:.35;pointer-events:none;cursor:not-allowed}';document.head.appendChild(st)}catch(e){}
+ try{const st=document.createElement('style');st.textContent='.pn-repi:disabled,#pm-rep:disabled{opacity:.5}.bcb.rl{opacity:.35;pointer-events:none;cursor:not-allowed}.pn-sch2{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.pn-sch2 .addic-b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:38px;height:34px;padding:0;margin:0;line-height:1;vertical-align:middle;font-size:17px}.pn-sch2 .addic-b svg{display:block;margin:0}';document.head.appendChild(st)}catch(e){}
  const busy=new Set();
  document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pm-rep,.pn-repi');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.rep;if(!c)return;if(busy.has(c))return;
   if(!window.phRepWrite){msg('err','이 화면에서는 엑셀에 쓸 수 없어요. 원드라이브에 연결된 스마트폰 화면에서 눌러 주세요.');return}

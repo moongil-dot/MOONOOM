@@ -1497,6 +1497,15 @@ $('pm-t').innerHTML=`<span style="font-size:20px">${fcode(code,true)}</span><spa
 return html}
 function openPn(code){code=ncode(code);$('pm-c').innerHTML=pnHtml(code);$('pmodal').classList.add('on');$('pm-c').scrollTop=0}
 function closePn(){$('pmodal').classList.remove('on')}
+/* ===== 스마트폰: 엑셀 반영 중에는 당겨서 새로고침으로 끊기지 않게 ===== */
+(()=>{
+ const ph=()=>{try{const u=navigator.userAgent||'';return typeof OD!=='undefined'&&!!((navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(u))}catch(e){return false}};
+ if(!ph())return;
+ try{const st=document.createElement('style');st.textContent='html,body{overscroll-behavior-y:contain}';document.head.appendChild(st)}catch(e){}
+ const busy=()=>{try{const s=window.phXsCnt?window.phXsCnt():{run:0,wait:0};return (s.run+s.wait)>0||(window.__rq||0)>0||!!window.__rrun}catch(e){return false}};
+ window.addEventListener('beforeunload',e=>{if(busy()){e.preventDefault();e.returnValue='';return ''}});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ph-v-s');if(!b)return;try{if(typeof closePn==='function')closePn()}catch(x){}try{document.querySelectorAll('.mdl.on').forEach(m=>m.classList.remove('on'))}catch(x){}try{if(typeof curTab!=='undefined'&&curTab!=='phone'&&typeof phm==='function'&&phm()&&typeof setTab==='function')setTab('phone')}catch(x){}try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){}},true);
+})();
 /* ===== 품번 상세 › 일정에 추가: 하루 하나의 체크리스트 일정에 항목으로 계속 추가 (PC는 바로 달력에, 스마트폰은 📤 보내기로 PC 일정에 전달) ===== */
 (()=>{
  try{const st=document.createElement('style');st.textContent='.pn-sch{display:flex;justify-content:flex-end;margin:0 0 10px}.pn-schb{font:inherit;font-weight:700;font-size:13px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;cursor:pointer}.pn-schb:active{background:#dbeafe}.pn-schi{margin-left:auto;border:1px solid #bfdbfe;background:#eff6ff;border-radius:999px;width:34px;height:34px;font-size:17px;line-height:1;cursor:pointer;padding:0;display:inline-grid;place-items:center}.pn-schi:active{background:#dbeafe}#m-psa .psa-u{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:700;font-size:13px;color:#374151}#m-psa .psa-u input{width:18px;height:18px;accent-color:#dc2626}#m-psa .psa-h{font-size:12px;color:#64748b;margin-top:4px;word-break:break-all}#m-psa textarea,#m-psa input[type=date]{width:100%;box-sizing:border-box;font:inherit}';document.head.appendChild(st)}catch(e){}

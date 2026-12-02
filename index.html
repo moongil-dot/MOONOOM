@@ -1517,7 +1517,7 @@ function closePn(){$('pmodal').classList.remove('on')}
   document.body.appendChild(d);
   const cl=()=>d.classList.remove('on');
   d.addEventListener('click',e=>{if(e.target===d)cl()});
-  $$('psa-x').onclick=cl;$$('psa-no').onclick=cl;$$('psa-sd').onchange=prev;$$('psa-c').oninput=prev;$$('psa-ok').onclick=save}
+  $$('psa-x').onclick=cl;$$('psa-no').onclick=cl;$$('psa-sd').onchange=prev;$$('psa-c').oninput=prev;$$('psa-ok').onclick=()=>{const was=$$('m-psa').classList.contains('on');save();if(was&&isPh()&&!$$('m-psa').classList.contains('on')){try{window.phChime&&window.phChime()}catch(e){}}}}
  const msg=(k,t)=>{try{if(typeof note==='function')note(k,t);else alert(t)}catch(e){}};
  function save(){const sd=$$('psa-sd').value;if(!sd){msg('err','날짜를 정해 주세요.');return}
   const text=itx(),title=ttl(),iid='phi-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);

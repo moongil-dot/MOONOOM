@@ -1505,6 +1505,11 @@ function closePn(){$('pmodal').classList.remove('on')}
  const busy=()=>{try{const s=window.phXsCnt?window.phXsCnt():{run:0,wait:0};return (s.run+s.wait)>0||(window.__rq||0)>0||!!window.__rrun}catch(e){return false}};
  window.addEventListener('beforeunload',e=>{if(busy()){e.preventDefault();e.returnValue='';return ''}});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ph-v-s');if(!b)return;try{if(typeof closePn==='function')closePn()}catch(x){}try{document.querySelectorAll('.mdl.on').forEach(m=>m.classList.remove('on'))}catch(x){}try{if(typeof curTab!=='undefined'&&curTab!=='phone'&&typeof phm==='function'&&phm()&&typeof setTab==='function')setTab('phone')}catch(x){}try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){}},true);
+ try{const st=document.createElement('style');st.textContent='#ph-home{position:fixed;left:14px;bottom:18px;z-index:2147483000;border:2px solid #fff;background:#1d4ed8;color:#fff;font:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px;box-shadow:0 6px 18px rgba(15,23,42,.35);cursor:pointer;display:none}#ph-home:active{background:#1e40af}#ph-home.on{display:block}';document.head.appendChild(st)}catch(e){}
+ const hb=document.createElement('button');hb.type='button';hb.id='ph-home';hb.textContent='🏠 메인';hb.setAttribute('aria-label','메인 화면으로');document.body.appendChild(hb);
+ hb.onclick=()=>{const s=document.getElementById('ph-v-s');if(s){s.click();return}try{if(typeof closePn==='function')closePn()}catch(x){}try{document.querySelectorAll('.mdl.on').forEach(m=>m.classList.remove('on'))}catch(x){}try{window.scrollTo(0,0)}catch(x){}};
+ const away=()=>{try{const g=id=>document.getElementById(id);if((g('pmodal')&&g('pmodal').classList.contains('on'))||document.querySelector('.mdl.on'))return true;const s=g('p-stk');if(s&&(s.classList.contains('ph-iv')||s.classList.contains('ph-av')))return true;if(typeof curTab!=='undefined'&&curTab!=='phone')return true;return false}catch(e){return false}};
+ setInterval(()=>{try{hb.classList.toggle('on',away())}catch(e){}},400);
 })();
 /* ===== 품번 상세 › 일정에 추가: 하루 하나의 체크리스트 일정에 항목으로 계속 추가 (PC는 바로 달력에, 스마트폰은 📤 보내기로 PC 일정에 전달) ===== */
 (()=>{

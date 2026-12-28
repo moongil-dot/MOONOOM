@@ -1875,6 +1875,7 @@ function ui(){var p=$('p-stk'),vm=$('ph-vs'),on=!!(typeof phm==='function'&&phm(
 var orig=window.renderStk;window.renderStk=function(){var r=orig.apply(this,arguments);try{ui()}catch(e){}return r};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ph-vs');if(b){PVM=PVM===2?1:2;try{localStorage.setItem('ph-vm',String(PVM))}catch(x){}renderStk();return}
  var m=e.target.closest&&e.target.closest('[data-pv2more]');if(m){CAP+=400;renderStk()}});
+var _b2=window.bcApply;if(typeof _b2==='function')window.bcApply=function(){var r=_b2.apply(this,arguments);try{var p=$('p-stk');if(PVM===2&&phm()&&p&&!p.classList.contains('ph-iv')&&!p.classList.contains('ph-av')&&PSK.size){PSK.clear();PHK.clear();try{phsRestore()}catch(e){}renderStk()}}catch(e){}return r};
 var _bo=window.bcAutoOpen;if(typeof _bo==='function')window.bcAutoOpen=function(){if(PVM===2)return;return _bo.apply(this,arguments)};
 var _aa=window.phAddrAuto;try{Object.defineProperty(window,'phAddrAuto',{configurable:true,get:function(){return _aa&&function(){if(PVM===2)return;return _aa.apply(this,arguments)}},set:function(v){_aa=v}})}catch(e){}
 (function(){if(window.top!==window)return;var pushed=false,ign=false;

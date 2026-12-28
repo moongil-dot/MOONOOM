@@ -1838,5 +1838,45 @@ body.phone-mode #p-stk.ph-av:not(.ms-am)>#ph-am#ph-am{display:none!important}
   b.disabled=false;busy.delete(c);window.__rq=Math.max(0,(window.__rq||1)-1);if(!window.__rq)lock(false);try{window.phDoneCheck()}catch(e){}},true);
 })();
 </script>
+<script id="phx">
+(function(){
+if(window.__pv2)return;window.__pv2=1;
+var PVM=1,CAP=400;try{PVM=localStorage.getItem('ph-vm')==='2'?2:1}catch(e){}
+try{var st=document.createElement('style');st.textContent='#ph-vm{display:none;gap:6px;margin:8px 4px 0}#ph-vm button{flex:1;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 6px;font:inherit;font-size:14px;font-weight:800;color:#475569;cursor:pointer}#ph-vm button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}.pv2{padding:4px 0 14px}.pv2-t{font-size:13.5px;color:#475569;font-weight:700;margin:8px 4px 2px}.pv2-g{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;padding:7px 12px;background:#312e81;color:#fff;border-radius:10px;font-weight:800;font-size:15px}.pv2-g em{font-style:normal;font-size:12px;background:#fff;color:#312e81;border-radius:999px;padding:0 9px}.pv2-r{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:#fff;border-bottom:1px solid #e2e8f0}.pv2-r:last-child{border-radius:0 0 10px 10px}.pv2-r.hit{background:#fef9c3}.pv2-a{flex:none;width:100px;font-size:14px;color:#6d28d9;font-weight:600;line-height:1.35;word-break:break-all}.pv2-a b{font-weight:900;color:#4c1d95}.pv2-m{flex:1;min-width:0}.pv2-n{display:block;font-size:13.5px;color:#0f172a;font-weight:700;margin-top:2px;word-break:keep-all}.pv2-h{margin:18px 6px;padding:16px;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;color:#475569;font-size:14px;line-height:1.5}.pv2-more{display:block;width:100%;margin-top:12px;padding:11px;border:1.5px solid #2563eb;background:#fff;color:#2563eb;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}';document.head.appendChild(st)}catch(e){}
+var nat=function(a,b){return String(a).localeCompare(String(b),'ko',{numeric:true})};
+var par=function(a){var i=a.lastIndexOf('-');return i>=0?a.slice(0,i+1):a};
+var adrH=function(a){var i=a.lastIndexOf('-');return i>=0?esc(a.slice(0,i+1))+'<b>'+esc(a.slice(i+1))+'</b>':'<b>'+esc(a)+'</b>'};
+var hint=function(t){return '<div class="pv2-h">'+t+'</div>'};
+function build(items,q,mf,cap){
+ q=String(q||'').trim();
+ if(!q)return hint('품번·품명으로 검색하면 그 품번이 있는 <b>하위 주소 목록</b>을, 주소를 <b>G01-</b> 처럼 \'-\'까지 입력하면 그 주소로 시작하는 목록을 보여줘요.');
+ if(!/\s/.test(q)&&/^[A-Za-z]\d{1,3}$/.test(q))return hint('주소는 <b>'+esc(q)+'-</b> 처럼 \'-\'까지 입력해 주세요.');
+ var up=q.toUpperCase(),isA=!/\s/.test(q)&&q.indexOf('-')>=0&&/^[A-Za-z]/.test(q)&&items.some(function(x){return x.a&&x.a.toUpperCase().indexOf(up)===0});
+ var groups=new Map(),hit=new Set(),total=0,noadr=[],title;
+ var add=function(x){var p=par(x.a),g=groups.get(p);if(!g){g=[];groups.set(p,g)}g.push(x);total++};
+ if(isA){items.forEach(function(x){if(x.a&&x.a.toUpperCase().indexOf(up)===0)add(x)});title='주소 <b>'+esc(q)+'</b> 로 시작하는 목록'}
+ else{var hs=items.filter(function(x){return mf(x.h)});if(!hs.length)return hint('검색 결과가 없어요.');
+  var ps=new Set();hs.forEach(function(x){hit.add(x.c);if(x.a)ps.add(par(x.a));else noadr.push(x)});
+  items.forEach(function(x){if(x.a&&ps.has(par(x.a)))add(x)});title='검색한 품번이 있는 하위 주소 목록 <b>'+hs.length+'</b>건'}
+ var keys=Array.from(groups.keys()).sort(nat);var left=cap,out='',shown=0;
+ keys.forEach(function(k){if(left<=0)return;var rs=groups.get(k).slice().sort(function(a,b){return nat(a.a,b.a)||nat(a.c,b.c)}),sl=rs.slice(0,left);left-=sl.length;shown+=sl.length;
+  out+='<div class="pv2-g"><span>'+esc(k)+'</span><em>'+rs.length+'건</em></div>'+sl.map(function(x){return '<div class="pv2-r'+(hit.has(x.c)?' hit':'')+'"><div class="pv2-a">'+adrH(x.a)+'</div><div class="pv2-m">'+fcode(x.c)+'<span class="pv2-n">'+esc(x.n)+'</span></div></div>'}).join('')});
+ if(noadr.length&&!isA){var na=noadr.slice(0,30);out+='<div class="pv2-g"><span>주소 없음</span><em>'+noadr.length+'건</em></div>'+na.map(function(x){return '<div class="pv2-r hit"><div class="pv2-a"><b>-</b></div><div class="pv2-m">'+fcode(x.c)+'<span class="pv2-n">'+esc(x.n)+'</span></div></div>'}).join('')}
+ if(!keys.length&&!noadr.length)return hint('검색 결과가 없어요.');
+ return '<div class="pv2"><div class="pv2-t">'+title+' · '+keys.length+'개 구역, '+total+'건</div>'+out+(shown<total?'<button type="button" class="pv2-more" data-pv2more="1">'+(total-shown)+'건 더 보기</button>':'')+'</div>'}
+window.__pv2core={build:build};
+function items(){var I=SK.I,ai=I['주소'],ci=I['품번'],ni=I['품명'];return SROWS.map(function(o){var c=ncode(o.r[ci]),ch=window.ADRN&&ADRN.get(c),raw=String(o.r[ai]==null?'':o.r[ai]).trim(),a=(ch&&ch.a)?String(ch.a).trim():raw,h=hayS(o);if(raw)h=h.replace(raw.toLowerCase(),' ');return{a:a,c:c,n:String(o.r[ni]==null?'':o.r[ni]),h:h}})}
+function ui(){var p=$('p-stk'),vm=$('ph-vm'),on=!!(typeof phm==='function'&&phm()&&p&&!p.classList.contains('ph-iv')&&!p.classList.contains('ph-av'));
+ if(!vm){var sq=$('sq');if(sq){var r=sq.closest('.row')||sq.parentNode;vm=document.createElement('div');vm.id='ph-vm';vm.innerHTML='<button type="button" data-vm="1">보기 1 · 목록</button><button type="button" data-vm="2">보기 2 · 주소</button>';r.parentNode.insertBefore(vm,r.nextSibling)}}
+ if(vm){vm.style.display=on?'flex':'none';vm.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.vm===PVM))})}
+ if(!on||PVM!==2||PSK.size)return;var sl=$('slist');if(!sl)return;var ai=SK.I['주소'];
+ if(ai==null||ai<0){sl.innerHTML=hint('재고 파일에 주소 열이 없어요.');return}
+ var q=qv();sl.innerHTML=build(items(),q,matcher(q),CAP);var c=$('scnt');if(c)c.textContent=''}
+var orig=window.renderStk;window.renderStk=function(){var r=orig.apply(this,arguments);try{ui()}catch(e){}return r};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ph-vm [data-vm]');if(b){PVM=+b.dataset.vm;CAP=400;try{localStorage.setItem('ph-vm',String(PVM))}catch(x){}renderStk();return}
+ var m=e.target.closest&&e.target.closest('[data-pv2more]');if(m){CAP+=400;renderStk()}});
+try{ui()}catch(e){}
+})();
+</script>
 </body>
 </html>

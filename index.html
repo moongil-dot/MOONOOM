@@ -1906,13 +1906,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 },true)})();
 (function(){if(window.__lvs)return;window.__lvs=1;var last=null;function sig(){try{return (localStorage.getItem('ph-addr-chg')||'')+'|'+(localStorage.getItem('ph-inv')||'')}catch(e){return ''}}
 setInterval(function(){try{var s=sig();if(last===null){last=s;return}if(s===last)return;if(typeof phm!=='function'||!phm())return;var p=$('p-stk');if(!p||!p.getClientRects().length||p.classList.contains('ph-iv')||p.classList.contains('ph-av'))return;last=s;renderStk()}catch(e){}},500)})();
-(function(){if(window.__rpx)return;window.__rpx=1;
-function td(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
-function nk(x){return String(x==null?'':x).replace(/\s+/g,'').toUpperCase()}
-function get(){try{var o=JSON.parse(localStorage.getItem('ph-repx')||'null');if(o&&o.d===td()&&Array.isArray(o.c))return o.c}catch(e){}return []}
-function add(c){var a=get(),k=nk(c);if(a.indexOf(k)<0)a.push(k);try{localStorage.setItem('ph-repx',JSON.stringify({d:td(),c:a}))}catch(e){}}
-function patch(){try{var el=document.getElementById('ph-rp');if(!el)return;var d=get();if(!d.length)return;var n=0;el.querySelectorAll('tbody tr[data-rpgo]').forEach(function(tr){if(d.indexOf(nk(tr.getAttribute('data-rpgo')))>=0){tr.style.display='none'}else{n++;var f=tr.firstElementChild;if(f&&f.textContent!==String(n))f.textContent=n}});var c=el.querySelector('.cnt');if(c&&c.textContent!==n+'건')c.textContent=n+'건'}catch(e){}}
-window.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('#pm-rep,.pn-repi');if(!b)return;var c=b.dataset.rep;if(!c)return;if(window.phRepPost&&window.phRepPost(c)===true){add(c);patch()}}catch(x){}},true);
+(function(){if(window.__rpd)return;window.__rpd=1;
+function patch(){try{var el=document.getElementById('ph-rp');if(!el||typeof window.phIvDone!=='function')return;var rows=el.querySelectorAll('tbody tr[data-rpgo]');if(!rows.length)return;var n=0,ch=0;rows.forEach(function(tr){var c=tr.getAttribute('data-rpgo'),dn=false;try{dn=!!window.phIvDone(c)}catch(x){}if(dn){if(tr.style.display!=='none'){tr.style.display='none';ch=1}}else{n++;var f=tr.firstElementChild;if(f&&f.textContent!==String(n))f.textContent=n}});var c2=el.querySelector('.cnt');if(c2&&c2.textContent!==n+'건')c2.textContent=n+'건'}catch(e){}}
 setInterval(patch,400)})();
 try{ui()}catch(e){}
 })();

@@ -1892,10 +1892,17 @@ try{var s=document.createElement('style');s.textContent='.ivr-b{display:inline-f
 function deco(){try{var el=document.getElementById('ph-ivm');if(!el)return;el.querySelectorAll('tbody.it').forEach(function(tb){if(tb.querySelector('.ivr-b'))return;var cc=tb.querySelector('td.cc'),cb=tb.querySelector('input[data-ivm="dn"]');if(!cc||!cb)return;var b=document.createElement('button');b.type='button';b.className='ivr-b';b.setAttribute('data-ivr',cb.getAttribute('data-c')||'');b.title='보고서로 표시하고 이 증감 기록 삭제 (재조사)';b.setAttribute('aria-label','보고서');b.innerHTML=SVG;cc.appendChild(b)})}catch(e){}}
 var ob=null;setInterval(function(){try{var el=document.getElementById('ph-ivm');if(el&&ob!==el){ob=el;new MutationObserver(deco).observe(el,{childList:true,subtree:true})}deco()}catch(e){}},500);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ivr-b');if(!b)return;e.preventDefault();e.stopPropagation();var c=b.getAttribute('data-ivr');if(!c||b.disabled)return;
- var noW=!window.phRepWrite;if(noW){try{note('','이 화면에서는 엑셀에 쓸 수 없어요. 원드라이브에 연결된 스마트폰 화면에서 눌러 주세요.')}catch(x){}}
- b.disabled=true;var tb=b.closest('tbody'),l=tb&&tb.querySelector('td.l'),par=b.parentNode;
- if(!noW)try{var t=document.createElement('button');t.type='button';t.className='pn-repi';t.style.display='none';t.dataset.rep=ncode(c);t.dataset.repnm=l?l.textContent:'';par.appendChild(t);t.click()}catch(x){}
- try{var d=document.createElement('button');d.type='button';d.style.display='none';d.setAttribute('data-ivm','del');d.setAttribute('data-c',c);par.appendChild(d);var oc=window.confirm;window.confirm=function(){return true};try{d.click()}finally{window.confirm=oc}}catch(x){window.confirm=window.confirm}
+ if(!window.phRepWrite){try{note('','이 화면에서는 엑셀에 쓸 수 없어서 삭제하지 않았어요. 원드라이브에 연결된 스마트폰 화면에서 눌러 주세요.')}catch(x){}return}
+ b.disabled=true;var tb=b.closest('tbody'),l=tb&&tb.querySelector('td.l'),par=b.parentNode,res=null,ow=window.phRepWrite,cc=ncode(c);
+ function wr(a){var p=ow.apply(this,arguments);try{if(a&&a[0]===cc)Promise.resolve(p).then(function(r){res=r},function(){res={err:'fail'}})}catch(x){}return p}
+ window.phRepWrite=wr;
+ var t=document.createElement('button');t.type='button';t.className='pn-repi';t.style.display='none';t.dataset.rep=cc;t.dataset.repnm=l?l.textContent:'';par.appendChild(t);
+ try{t.click()}catch(x){}
+ var n=0,iv=setInterval(function(){n++;if(t.disabled&&n<200)return;clearInterval(iv);if(window.phRepWrite===wr)window.phRepWrite=ow;
+  var ok=!!(res&&!res.err&&(res.n||res.dup))||!!(res&&res.err==='noph'&&t.classList.contains('on'));
+  if(!ok){b.disabled=false;try{note('','원드라이브 쓰기에 실패해서 증감 기록은 삭제하지 않았어요. 잠시 뒤 다시 눌러 주세요.')}catch(x){}return}
+  try{var d=document.createElement('button');d.type='button';d.style.display='none';d.setAttribute('data-ivm','del');d.setAttribute('data-c',c);par.appendChild(d);var oc=window.confirm;window.confirm=function(){return true};try{d.click()}finally{window.confirm=oc}}catch(x){}
+ },300);
 },true)})();
 (function(){if(window.__lvs)return;window.__lvs=1;var last=null;function sig(){try{return (localStorage.getItem('ph-addr-chg')||'')+'|'+(localStorage.getItem('ph-inv')||'')}catch(e){return ''}}
 setInterval(function(){try{var s=sig();if(last===null){last=s;return}if(s===last)return;if(typeof phm!=='function'||!phm())return;var p=$('p-stk');if(!p||!p.getClientRects().length||p.classList.contains('ph-iv')||p.classList.contains('ph-av'))return;last=s;renderStk()}catch(e){}},500)})();
